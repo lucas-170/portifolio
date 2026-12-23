@@ -224,7 +224,7 @@ const canal=(h,icone,nome,texto)=>{
   if(texto){const s=document.createElement('span');s.textContent=texto;a.append(s)}else{a.setAttribute('aria-label',nome);a.title=nome}
   $('canais').append(a);
 };
-if(CONTATO.whatsapp)canal(zap('Olá, Pires Media! 👋\n\nConheci vocês pelo site e quero conectar minha marca ao público certo. Podemos conversar?'),'whatsapp','Conversar pelo WhatsApp');
+if(CONTATO.whatsapp)canal(zap('Olá, Pires Media! 👋\n\nConheci vocês pelo site e quero conectar minha marca ao público certo. Podemos conversar?'),'whatsapp','WhatsApp',CONTATO.whatsapp.replace(/^(\d\d)(\d\d)(\d{5})(\d{4})$/,'+$1 $2 $3-$4'));
 else $('enviar').textContent='Copiar mensagem';
 if(CONTATO.email)canal('mailto:'+CONTATO.email,'email','E-mail',CONTATO.email);
 if(CONTATO.instagram)canal('https://instagram.com/'+CONTATO.instagram,'','Instagram','@'+CONTATO.instagram);
