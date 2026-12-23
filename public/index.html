@@ -155,9 +155,10 @@ footer :focus-visible{outline-color:#fff}
 .quadro svg{translate:0 calc(var(--h,0)*-44px);rotate:calc(var(--h,0)*-7deg)}
 .hero .tag{rotate:calc(-5deg + var(--h,0)*8deg)}
 .sobre mark{background-repeat:no-repeat;background-size:calc(clamp(0,(var(--p,1) - .55)*2.3,1)*100%) 100%}
+header .in>*,.marca svg{flex:none}
+@media(max-width:1080px){header nav{display:none}}
 @media(max-width:860px){
   .tres{grid-template-columns:minmax(0,1fr)}
-  header nav{display:none}
   .sobre .in,.contato .in,.faq .in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
