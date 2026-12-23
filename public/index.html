@@ -77,6 +77,9 @@ header .bt{min-height:44px;padding:8px 20px}
 .serv h2{max-width:20ch}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4vw,56px)}
 .tres article{background:var(--terciaria);border-radius:20px;padding:clamp(24px,2.6vw,36px);display:grid;gap:14px;align-content:start}
+/* cartão ganha destaque suave com o cursor */
+.tres article{border:1px solid transparent;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+@media(hover:hover){.tres article:hover{transform:translateY(-5px);border-color:#0046c959;box-shadow:0 18px 40px -16px #0046c94d}}
 .tres svg{width:76px;height:76px;margin-bottom:10px;fill:none;stroke:var(--primaria);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .tres p{font-size:17px}
 .c{fill:var(--primaria);stroke:none}.w{fill:#fff}.n{fill:#fff;stroke:none}
@@ -85,7 +88,7 @@ header .bt{min-height:44px;padding:8px 20px}
 .contato .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
 .contato .tx{gap:18px}
 #canais{display:grid;gap:8px}
-.email{font-weight:400;overflow-wrap:anywhere}
+.email{display:inline-flex;align-items:center;min-height:44px;color:var(--primaria);text-underline-offset:5px;font-weight:400;overflow-wrap:anywhere}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:var(--terciaria);padding:clamp(20px,3vw,40px);border-radius:20px}
 label{display:grid;gap:6px;font-weight:400;font-size:16px}
 .t{grid-column:1/-1}
@@ -185,7 +188,7 @@ footer :focus-visible{outline-color:#fff}
 <label for="b-marca">Sua marca<input id="b-marca" autocomplete="organization"></label>
 <label class="t" for="b-foco">O que você procura<select id="b-foco"><option>Gestão de redes sociais</option><option>Gestão de tráfego pago</option><option>Design e branding</option><option>Ainda não sei</option></select></label>
 <label class="t" for="b-msg">Conte um pouco mais<textarea id="b-msg"></textarea></label>
-<div class="t"><button class="bt" id="enviar" type="submit">Copiar mensagem</button><p id="aviso" role="status"></p></div>
+<div class="t"><button class="bt" id="enviar" type="submit">Enviar pelo WhatsApp</button><p id="aviso" role="status"></p></div>
 </form>
 </div></section>
 </main>
@@ -199,24 +202,32 @@ footer :focus-visible{outline-color:#fff}
 {
 /* Contatos: preencha e a página passa a mostrar os canais e a enviar pelo WhatsApp */
 const CONTATO={
-  whatsapp:'',   // só números, com 55 e DDD
+  whatsapp:'5511981153757',   // só números, com 55 e DDD
   email:'',
   instagram:''   // sem @
 };
 
 const $=i=>document.getElementById(i);
-const canal=(h,t)=>{const a=document.createElement('a');a.href=h;a.className='email';a.textContent=t;$('canais').append(a)};
-if(CONTATO.whatsapp){canal('https://wa.me/'+CONTATO.whatsapp,'WhatsApp: +'+CONTATO.whatsapp);$('enviar').textContent='Enviar pelo WhatsApp'}
+const zap=m=>`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(m)}`;
+const canal=(h,t)=>{const a=document.createElement('a');a.href=h;a.className='email';a.target='_blank';a.rel='noopener';a.textContent=t;$('canais').append(a)};
+if(CONTATO.whatsapp){canal(zap('Olá, Pires Media! 👋\n\nConheci vocês pelo site e quero conectar minha marca ao público certo. Podemos conversar?'),'WhatsApp: '+CONTATO.whatsapp.replace(/^(\d\d)(\d\d)(\d{5})(\d{4})$/,'+$1 $2 $3-$4'));}else $('enviar').textContent='Copiar mensagem';
 if(CONTATO.email)canal('mailto:'+CONTATO.email,CONTATO.email);
 if(CONTATO.instagram)canal('https://instagram.com/'+CONTATO.instagram,'Instagram: @'+CONTATO.instagram);
 
 $('briefing').addEventListener('submit',async e=>{
   e.preventDefault();
   const v=i=>$(i).value.trim();
-  const m=[`Olá, Pires Media! Meu nome é ${v('b-nome')}.`,v('b-marca')&&`Minha marca: ${v('b-marca')}.`,`O que procuro: ${v('b-foco')}.`,v('b-msg')].filter(Boolean).join('\n');
+  const foco=v('b-foco'),marca=v('b-marca'),mais=v('b-msg');
+  const m=[
+    'Olá, Pires Media! 👋',
+    `Meu nome é ${v('b-nome')}${marca?` e minha marca é ${marca}`:''}. Conheci vocês pelo site e quero conectar meu negócio ao público certo.`,
+    foco==='Ainda não sei'?'Ainda não sei qual serviço combina comigo e queria uma orientação.':`Tenho interesse em ${foco.toLowerCase()}.`,
+    mais&&`Um pouco mais sobre mim: ${mais}`,
+    'Podemos conversar?'
+  ].filter(Boolean).join('\n\n');
   if(CONTATO.whatsapp){
-    const a=document.createElement('a');a.href=`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(m)}`;a.target='_blank';a.rel='noopener';a.click();
-    $('aviso').textContent='Abrimos o WhatsApp com a sua mensagem. Falta só tocar em enviar.';return;
+    const a=document.createElement('a');a.href=zap(m);a.target='_blank';a.rel='noopener';a.click();
+    $('aviso').textContent='Sua mensagem está pronta no WhatsApp. Falta só tocar em enviar.';return;
   }
   try{await navigator.clipboard.writeText(m);$('aviso').textContent='Mensagem copiada. Agora é só colar na conversa com a gente.'}
   catch{$('aviso').textContent='Não foi possível copiar neste navegador.'}
