@@ -99,6 +99,8 @@ header .bt{min-height:44px;padding:8px 20px}
 .c{fill:var(--primaria);stroke:none}.w{fill:#fff}.n{fill:#fff;stroke:none}
 
 .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,52px);align-items:start}
+.tit{display:grid;gap:14px}
+@media(min-width:1000px){.trab.poucos .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,56px);align-items:start}.trab.poucos .posts{margin-top:0}}
 .posts>*{max-width:460px;width:100%;justify-self:center}
 .posts .instagram-media{min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;border:1px solid #d5e0f6!important;border-radius:16px!important;box-shadow:none!important;background:#fff}
 .posts blockquote a{display:grid;place-items:center;min-height:260px;padding:24px;color:var(--primaria);font-weight:400;text-underline-offset:5px}
@@ -216,7 +218,7 @@ footer :focus-visible{outline-color:#fff}
 </div></div></section>
 
 <section class="trab" id="trabalhos" hidden><div class="in">
-<h2>Trabalhos</h2>
+<div class="tit"><h2>Trabalhos</h2><p>Alguns projetos que já estão no ar.</p></div>
 <div class="posts" id="posts"></div>
 </div></section>
 
@@ -266,7 +268,8 @@ const CONTATO={
 
 /* Trabalhos: cole aqui os links dos posts ou reels (perfil público). A seção aparece sozinha. */
 const TRABALHOS=[
-  // 'https://www.instagram.com/p/CODIGO/',
+  'https://www.instagram.com/reel/DQhvaobEY8u/',
+  'https://www.instagram.com/reel/DPurm6xCBZo/',
 ];
 
 /* Depoimentos: só de clientes reais. A seção aparece sozinha. */
@@ -281,7 +284,7 @@ const mostrar=id=>{$(id).hidden=false;document.querySelectorAll(`nav a[href="#${
 const posts=TRABALHOS.map(l=>l.match(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/)).filter(Boolean)
   .map(m=>`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/`);
 if(posts.length){
-  mostrar('trabalhos');
+  mostrar('trabalhos');$('trabalhos').classList.toggle('poucos',posts.length<3);
   posts.forEach(l=>{
     const b=criar('blockquote'),a=criar('a','Ver no Instagram');
     b.className='instagram-media';b.dataset.instgrmPermalink=l;b.dataset.instgrmVersion='14';
