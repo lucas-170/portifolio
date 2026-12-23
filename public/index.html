@@ -1,383 +1,348 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio | Social Media & Video Creator</title>
-    <meta name="description" content="Editor de vídeo e estrategista de social media especialista em Reels, TikTok, YouTube Shorts e anúncios de alta conversão.">
-    <meta name="theme-color" content="#09090b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pires Media</title>
+<meta name="claude:search" content="Landing page da Pires Media, agência de marketing digital. Apresenta a agência, os serviços de redes sociais, tráfego pago e design, mostra o processo digital em uma animação 3D e tem um formulário que monta a mensagem de contato. Visual claro e arejado, em branco e azul, com toques de amarelo. Site institucional, página de agência.">
+<meta name="description" content="A Pires Media é uma agência de marketing digital que une estratégia, criatividade e inovação para transformar a presença digital de marcas e negócios.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Poppins:wght@300;400&display=swap">
+<style>
+/* Cores da marca: troque aqui e a página inteira acompanha */
+:root{
+  --primaria:#0046C9;
+  --secundaria:#E8E604;
+  --terciaria:#FFFFFF;
+  --tinta:#1b1f2a;
+  --azul-claro:#EDF3FE;       /* fundo das faixas alternadas */
+  --azul-medio:#D3E1FB;       /* fundo do contato */
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--terciaria);color:var(--tinta);font:300 18px/1.7 Poppins,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Anton SC",Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:var(--primaria);margin:0;text-wrap:balance}
+h1{position:relative;width:fit-content;font-size:clamp(54px,6.4vw,92px);line-height:1.16}
+h1 b{display:block;font-weight:400}
+h2{font-size:clamp(32px,3.4vw,46px);line-height:1.22}
+h3{font-size:26px;line-height:1.25}
+.tag{position:absolute;z-index:1;top:50%;left:0;translate:0 -50%;rotate:-5deg;background:var(--secundaria);font-size:.28em;line-height:1.25;padding:.16em .65em;border-radius:.3em;white-space:nowrap}
+p{margin:0;max-width:56ch;text-wrap:pretty}
+mark{background:linear-gradient(transparent 62%,var(--secundaria) 62%,var(--secundaria) 94%,transparent 94%);color:inherit}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.in{max-width:1120px;margin:auto}
+/* cada seção é uma folha de canto arredondado sobre a anterior */
+section{--r:clamp(28px,4vw,56px);position:relative;background:var(--terciaria);padding:clamp(72px,8vw,112px) max(5vw,20px) calc(clamp(72px,8vw,112px) + var(--r))}
+section+section{border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r)*-1)}
 
-    <!-- Open Graph / prévia em WhatsApp, Instagram, LinkedIn -->
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Portfólio | Social Media & Video Creator">
-    <meta property="og:description" content="Transformando vídeos em retenção & vendas. Reels, TikTok, Shorts e anúncios.">
-    <!-- TODO: adicionar quando houver domínio e imagem de capa (1200x630):
-    <meta property="og:url" content="https://SEU-DOMINIO">
-    <meta property="og:image" content="https://SEU-DOMINIO/og-image.jpg">
-    -->
-    <meta name="twitter:card" content="summary_large_image">
+header{position:sticky;top:0;z-index:5;background:var(--terciaria);border-bottom:1px solid #dbe5f8;padding:0 max(5vw,20px)}
+header .in{display:flex;align-items:center;gap:32px;height:72px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 22px/1 "Anton SC",Impact,sans-serif;text-transform:uppercase;color:var(--primaria);margin-right:auto;white-space:nowrap}
+.marca svg{width:36px;height:39px}
+nav{display:flex;gap:32px}
+nav a{text-decoration:none;font-size:16px;padding:10px 0}
+nav a:hover{color:var(--primaria)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;border-radius:10px;background:var(--primaria);color:#fff;font:400 16px/1.2 Poppins,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.bt:hover{background:#00379e}
+header .bt{min-height:44px;padding:8px 20px}
 
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+.hero{padding-top:clamp(40px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.tx{display:grid;gap:28px;justify-items:start}
+.hero p{font-size:clamp(18px,1.5vw,20px);max-width:36ch}
+.quadro{display:grid;place-items:center;aspect-ratio:1;border-radius:24px;background:radial-gradient(circle at 100% 0,#0046c9 6%,#0046c900 42%),radial-gradient(circle at 0 100%,#e8e604 6%,#e8e60400 42%),#f5f7fc}
+.quadro svg{width:46%;height:auto;aspect-ratio:491/532;--w:#f8f9fb}
 
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" referrerpolicy="no-referrer">
+.sobre{background:var(--azul-claro)}
+.sobre .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,6vw,88px)}
+.sobre p{font-size:clamp(20px,1.9vw,25px);line-height:1.65;max-width:none}
+.sobre p+p{margin-top:1em}
 
-    <!-- CSS gerado pelo Tailwind (npm run build) -->
-    <link rel="stylesheet" href="css/styles.css">
+.proc .topo{display:grid;gap:14px;justify-items:center;text-align:center}
+.cena{position:relative;margin-top:8px}
+.cena canvas{display:block;width:100%;height:clamp(230px,26vw,300px);touch-action:pan-y}
+.passos{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.passos li{display:grid;gap:8px;align-content:start;justify-items:center}
+.passos h3{padding:.1em .5em;border-radius:.3em;transition:background .4s}
+.passos .on h3{background:var(--secundaria)}
+.passos p{font-size:16px;line-height:1.55;max-width:24ch;text-wrap:balance}
+#pausa{display:flex;align-items:center;margin:32px auto 0;min-height:44px;padding:8px 20px;border:1px solid #9db4e0;border-radius:10px;background:none;color:var(--primaria);font:400 15px/1.2 Poppins,sans-serif;cursor:pointer}
+#pausa:hover{background:var(--azul-claro)}
+.sem3d .cena,.sem3d #pausa{display:none}
 
-    <script src="js/portfolio.js" defer></script>
-    <script src="js/media-manifest.js" defer></script>
-    <script src="js/main.js" defer></script>
+.serv{background:var(--azul-claro)}
+.serv h2{max-width:20ch}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4vw,56px)}
+.tres article{background:var(--terciaria);border-radius:20px;padding:clamp(24px,2.6vw,36px);display:grid;gap:14px;align-content:start}
+.tres svg{width:76px;height:76px;margin-bottom:10px;fill:none;stroke:var(--primaria);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.tres p{font-size:17px}
+.c{fill:var(--primaria);stroke:none}.w{fill:#fff}.n{fill:#fff;stroke:none}
+
+.contato{background:var(--azul-medio);padding-bottom:clamp(72px,8vw,112px)}
+.contato .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
+.contato .tx{gap:18px}
+#canais{display:grid;gap:8px}
+.email{font-weight:400;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:var(--terciaria);padding:clamp(20px,3vw,40px);border-radius:20px}
+label{display:grid;gap:6px;font-weight:400;font-size:16px}
+.t{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #7f8aa3;border-radius:10px;background:#fff;color:var(--tinta);font:300 17px/1.4 Poppins,sans-serif}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--primaria);outline-offset:0;border-color:var(--primaria)}
+textarea{min-height:120px;resize:vertical}
+#aviso{font-weight:400;font-size:16px}#aviso:not(:empty){margin-top:12px}
+
+footer{background:var(--primaria);color:#fff;padding:36px max(5vw,20px)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center}
+footer .marca{color:#fff}
+footer svg{--m:#fff;--w:var(--primaria)}
+footer nav{flex-wrap:wrap;gap:4px 28px}
+footer nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+footer :focus-visible{outline-color:#fff}
+
+@media(max-width:860px){
+  .tres{grid-template-columns:minmax(0,1fr)}
+  .sobre .in,.contato .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  header nav{display:none}
+  .cena canvas{height:min(96vw,420px)}
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+  .quadro{aspect-ratio:5/4}.quadro svg{width:38%}
+}
+@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}header .in{gap:12px}.marca{font-size:20px}header .bt{padding:8px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body class="bg-dark-bg text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-primary-600 selection:text-white">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="marca" viewBox="293 272 491 532"><path fill="var(--m,#0046c9)" d="M 534.6 274.5 L 673.3 274 C 705.2 274 730 277.3 754.2 308.7 C 786.2 350.1 783.2 412.7 782 467.1 C 780.6 534.3 792.8 614.6 750.4 666.3 C 713.7 711.1 666.9 701.8 620.6 702 C 575.8 702.1 530.9 702.9 486.4 701.9 C 486.8 707 486.7 713.3 486.6 718.5 C 486.8 736.1 488.5 778.8 484.3 793 C 476.4 801.5 466.9 800.1 457.1 800.1 C 430 800.1 402.9 799.9 375.8 800 L 336.5 800.1 C 329.1 800.2 321.6 800.6 314.3 799.8 C 298.3 797.8 295.5 789.6 295.3 770.8 C 295.1 735.1 295.1 699.7 295.1 664.2 L 295.2 478 L 295.2 360.9 C 295.2 341.8 294.8 322 295.6 302.9 C 295.9 295.8 297.3 287.9 301.4 282.7 C 304.2 279.2 307.8 276.9 311.8 276.3 C 318.1 275.4 330.7 275.9 337.4 275.9 L 384.8 275.8 Z"/><path fill="var(--w,#fff)" d="M 538.6 472.8 C 541.6 449 549.4 427.6 565.4 409.2 C 579.8 392.9 600.2 382.7 622.2 381.1 C 634.6 380.1 647.9 381.4 660.4 380.8 C 663.9 380.8 668.1 380.5 671.5 381 C 681.9 382.4 681.9 388 682.1 396.5 C 682.4 409.5 682.2 423.3 682.2 436.1 L 682.2 508.6 L 682.2 566 C 682.2 572.7 683.7 603.2 679.3 608 C 674.4 613.4 653.9 611.7 645.7 611.6 L 596.8 611.7 C 587.9 611.7 577.2 612.8 568.5 610.8 C 567.5 610.6 566.7 609.9 566.3 609.1 C 560.1 597.5 575.1 527.3 579.6 512.5 C 540.8 523.5 515.4 552.4 502.3 589 C 499.8 596.1 499.2 604.1 496.9 611.5 C 464.1 612.6 430.3 611.1 397.4 611.6 C 394.7 611.6 389.7 610.8 387.2 609.8 C 380.8 603.4 382.7 585 382.7 575.9 L 382.7 525.7 L 382.7 441.8 C 382.7 426.2 382.4 410.5 383.1 394.9 C 383.5 385.8 388.7 381.9 397.4 381 C 407 380.6 418.4 381.1 428 380.9 C 454.6 380.4 477 380.2 499.4 396.9 C 525.4 416.1 533.8 442.8 538.6 472.8 Z"/><path fill="var(--s,#e8e604)" d="M 709.1 740.2 C 702.2 735.3 699 729.8 697.2 721.4 C 697 720.5 696.6 717.9 697.2 717.1 C 697.4 716.8 699.5 716.7 699.8 716.8 C 704.4 716.9 752.6 716.5 753.3 716.8 C 753.5 717.1 753.6 717.4 753.6 717.7 C 753.7 724.4 753.6 731.1 753.6 737.7 C 753.6 739.8 753.3 741.9 753.5 744 C 753.8 741.9 754 739.2 754.5 737.2 C 757.5 725.1 768.5 716.3 781 716.6 C 781.3 716.6 781.5 716.7 781.7 716.9 C 782 719.1 781.9 722.6 781.9 724.9 L 781.9 737.1 L 781.9 761.5 C 781.9 764.9 782.1 768.9 782 772.3 L 765.2 772.5 C 762.9 772.5 759.7 772.4 757.5 772.7 C 756.4 772.7 755.7 772.7 754.7 772.8 C 755.6 773 756 773.1 756.9 773.2 C 769.3 775.4 778.3 781.7 781.4 794.8 C 781.7 796.1 782.2 800.3 781.7 801.4 C 780.2 801.8 776.7 801.6 774.9 801.6 C 770.6 801.7 766.4 801.7 762.1 801.7 L 730.7 801.6 C 729 801.6 727.3 801.7 725.6 801.7 C 725.4 795.7 725.6 789.5 725.5 783.5 C 725.5 781.2 725.9 777.4 725.6 775.5 C 725.4 775.7 725.3 777.6 725.3 778.2 C 725.1 779.5 724.8 780.8 724.4 782 C 720.5 794.2 710.2 802.5 697.1 801.7 C 696.9 799.6 697 795.8 697 793.6 L 697 779.5 L 697 757.8 C 697 754 697 750.1 697 746.3 C 697 745.6 697 745.6 697.4 745.1 C 698 745.3 722.5 745.4 723.5 745.2 C 723.4 744.9 721.4 744.8 720.8 744.7 C 716.3 743.9 713 742.6 709.1 740.2 Z M 702.1 772.6 C 701.2 772.6 700.6 772.6 699.8 772.9 L 699.8 773 C 700.1 773 700.5 773.1 700.8 773 C 710 773.2 719.9 772.6 729 773.4 C 735.1 773.9 741.7 777.3 745.9 781.6 C 750.1 785.9 752.1 790.3 753.3 796.1 C 753.4 797 753.5 798.1 753.7 799 C 753.7 798.3 753.8 797.2 753.8 796.6 C 753.8 794.8 753.7 792.7 753.7 790.8 C 753.7 786.7 753.6 782.6 753.7 778.5 C 753.7 770 753.5 763.9 758.7 756.6 C 762 752 766.8 748.4 772.2 746.6 C 774.6 745.9 777.6 745.4 780.1 745 C 778.9 744.9 774.3 745 772.9 745 L 759.9 745 C 750.7 745 743.4 744.9 735.8 738.8 C 729.2 733.6 726.7 727 725.5 719 C 725.3 721.4 725.5 724.2 725.5 726.6 L 725.6 740.4 C 725.6 743.2 725.7 747 725.1 749.7 C 722.8 761.2 713.9 770.9 702.1 772.6 Z"/></symbol>
+<symbol id="estrela" viewBox="696.5 716 86 86"><path fill="var(--s,#e8e604)" d="M 709.1 740.2 C 702.2 735.3 699 729.8 697.2 721.4 C 697 720.5 696.6 717.9 697.2 717.1 C 697.4 716.8 699.5 716.7 699.8 716.8 C 704.4 716.9 752.6 716.5 753.3 716.8 C 753.5 717.1 753.6 717.4 753.6 717.7 C 753.7 724.4 753.6 731.1 753.6 737.7 C 753.6 739.8 753.3 741.9 753.5 744 C 753.8 741.9 754 739.2 754.5 737.2 C 757.5 725.1 768.5 716.3 781 716.6 C 781.3 716.6 781.5 716.7 781.7 716.9 C 782 719.1 781.9 722.6 781.9 724.9 L 781.9 737.1 L 781.9 761.5 C 781.9 764.9 782.1 768.9 782 772.3 L 765.2 772.5 C 762.9 772.5 759.7 772.4 757.5 772.7 C 756.4 772.7 755.7 772.7 754.7 772.8 C 755.6 773 756 773.1 756.9 773.2 C 769.3 775.4 778.3 781.7 781.4 794.8 C 781.7 796.1 782.2 800.3 781.7 801.4 C 780.2 801.8 776.7 801.6 774.9 801.6 C 770.6 801.7 766.4 801.7 762.1 801.7 L 730.7 801.6 C 729 801.6 727.3 801.7 725.6 801.7 C 725.4 795.7 725.6 789.5 725.5 783.5 C 725.5 781.2 725.9 777.4 725.6 775.5 C 725.4 775.7 725.3 777.6 725.3 778.2 C 725.1 779.5 724.8 780.8 724.4 782 C 720.5 794.2 710.2 802.5 697.1 801.7 C 696.9 799.6 697 795.8 697 793.6 L 697 779.5 L 697 757.8 C 697 754 697 750.1 697 746.3 C 697 745.6 697 745.6 697.4 745.1 C 698 745.3 722.5 745.4 723.5 745.2 C 723.4 744.9 721.4 744.8 720.8 744.7 C 716.3 743.9 713 742.6 709.1 740.2 Z M 702.1 772.6 C 701.2 772.6 700.6 772.6 699.8 772.9 L 699.8 773 C 700.1 773 700.5 773.1 700.8 773 C 710 773.2 719.9 772.6 729 773.4 C 735.1 773.9 741.7 777.3 745.9 781.6 C 750.1 785.9 752.1 790.3 753.3 796.1 C 753.4 797 753.5 798.1 753.7 799 C 753.7 798.3 753.8 797.2 753.8 796.6 C 753.8 794.8 753.7 792.7 753.7 790.8 C 753.7 786.7 753.6 782.6 753.7 778.5 C 753.7 770 753.5 763.9 758.7 756.6 C 762 752 766.8 748.4 772.2 746.6 C 774.6 745.9 777.6 745.4 780.1 745 C 778.9 744.9 774.3 745 772.9 745 L 759.9 745 C 750.7 745 743.4 744.9 735.8 738.8 C 729.2 733.6 726.7 727 725.5 719 C 725.3 721.4 725.5 724.2 725.5 726.6 L 725.6 740.4 C 725.6 743.2 725.7 747 725.1 749.7 C 722.8 761.2 713.9 770.9 702.1 772.6 Z"/></symbol>
+</svg>
 
-    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary-600 focus:text-white">
-        Pular para o conteúdo
-    </a>
+<header><div class="in">
+<a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg>Pires Media</a>
+<nav aria-label="Principal"><a href="#sobre">Sobre nós</a><a href="#processo">Processo</a><a href="#servicos">Serviços</a></nav>
+<a class="bt" href="#contato">Fale comigo</a>
+</div></header>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-dark-bg/80 border-b border-dark-border transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Brand / Logo -->
-                <a href="#top" class="flex items-center gap-2 group" aria-label="Lucas Miranda — voltar ao início">
-                    <!-- Logo: o mesmo arquivo do favicon (public/favicon.svg) -->
-                    <img src="favicon.svg" alt="" width="36" height="36" class="w-9 h-9 transition-transform duration-300 group-hover:scale-105">
-                    <span class="font-bold text-lg tracking-tight text-white group-hover:text-secondary-400 transition-colors">LUCAS <span class="text-zinc-400">MIRANDA</span></span>
-                </a>
+<main>
+<section class="hero" id="inicio"><div class="in">
+<div class="tx">
+<h1><span class="tag">Transforme sua</span> <b>Presença</b> <b>digital</b></h1>
+<p>Estratégia, criatividade e inovação para marcas e negócios que querem crescer.</p>
+<a class="bt" href="#contato">Conte sobre a sua marca</a>
+</div>
+<div class="quadro"><svg role="img" aria-label="Logo da Pires Media"><use href="#marca"/></svg></div>
+</div></section>
 
-                <!-- Nav Links -->
-                <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-8 text-sm font-medium">
-                    <a href="#portfolio" class="text-zinc-400 hover:text-white transition-colors">Portfólio</a>
-                    <a href="#servicos" class="text-zinc-400 hover:text-white transition-colors">Serviços</a>
-                    <a href="#contato" class="text-zinc-400 hover:text-white transition-colors">Contato</a>
-                </nav>
+<section class="sobre" id="sobre"><div class="in">
+<h2>Sobre nós</h2>
+<div><p>A Pires Media é uma agência de marketing digital que une estratégia, criatividade e inovação para transformar a presença digital de marcas e negócios.</p>
+<p>Desenvolvemos soluções personalizadas, com foco em <mark>posicionamento, crescimento e resultados</mark>.</p></div>
+</div></section>
 
-                <!-- CTA Button Header -->
-                <div class="flex items-center gap-2">
-                    <a href="#contato" class="relative hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-zinc-900 border border-zinc-700 hover:border-primary-500 rounded-lg transition-all duration-300 hover:shadow-[0_0_15px_rgba(239,68,68,0.3)]">
-                        <span>Iniciar Projeto</span>
-                        <i aria-hidden="true" class="fa-solid fa-arrow-right ml-2 text-xs"></i>
-                    </a>
+<section class="proc" id="processo"><div class="in">
+<div class="topo"><h2>Como sua marca cresce no digital</h2>
+<p>Cada etapa prepara a próxima, da identidade até o público certo.</p></div>
+<div class="cena"><canvas id="cena" role="img" aria-label="Animação 3D: a marca vira conteúdo, o conteúdo vira campanha e a campanha traz crescimento"></canvas></div>
+<ol class="passos" id="passos">
+<li><h3>Marca</h3><p>Identidade e posicionamento definidos.</p></li>
+<li><h3>Conteúdo</h3><p>Publicações relevantes nas redes sociais.</p></li>
+<li><h3>Anúncios</h3><p>Campanhas que alcançam o público certo.</p></li>
+<li><h3>Crescimento</h3><p>Dados analisados para melhorar sempre.</p></li>
+</ol>
+<button id="pausa" type="button">Pausar animação</button>
+</div></section>
 
-                    <!-- Botão do menu (só no celular) -->
-                    <button id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-10 h-10 -mr-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-900 flex items-center justify-center transition-colors">
-                        <i aria-hidden="true" class="fa-solid fa-bars text-lg"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+<section class="serv" id="servicos"><div class="in">
+<h2>Mais do que publicar, conectamos sua marca ao público certo</h2>
+<div class="tres">
+<article><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="52" y="26" width="98" height="164" rx="18" class="w"/><path d="M90 42h22"/><rect x="68" y="66" width="66" height="60" rx="6"/><path d="M69 116l18-22 14 15 11-11 21 22"/><circle cx="116" cy="83" r="5" class="c"/><path d="M70 146h52M70 162h34"/>
+<path class="w" d="M136 6h42a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-22l-14 14v-14h-6a14 14 0 0 1-14-14V20a14 14 0 0 1 14-14z"/><path class="c" d="M157 49c-22-14-19-30-9-30 5 0 8 3 9 7 1-4 4-7 9-7 10 0 13 16-9 30z"/>
+<path class="w" d="M18 80h40a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-6v13l-14-13H18a12 12 0 0 1-12-12V92a12 12 0 0 1 12-12z"/><g class="c"><circle cx="24" cy="101" r="4.5"/><circle cx="38" cy="101" r="4.5"/><circle cx="52" cy="101" r="4.5"/></g>
+<path class="w" d="M146 118h36a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12h-20l-14 13v-13h-2a12 12 0 0 1-12-12v-28a12 12 0 0 1 12-12z"/><circle cx="164" cy="136" r="8" class="c"/><path class="c" d="M149 161c0-18 30-18 30 0z"/></svg><h3>Redes sociais</h3><p>Desenvolvemos estratégias personalizadas, criamos conteúdos relevantes e gerenciamos suas redes com foco em posicionamento, engajamento e crescimento.</p></article>
+<article><svg viewBox="0 0 200 200" aria-hidden="true" style="stroke-width:14"><circle cx="86" cy="108" r="72"/><circle cx="86" cy="108" r="37"/><path d="M140 34l8-20M160 50l17-15M170 72h22" stroke-width="10"/><path d="M84 104l24 82 18-24 28 30 18-17-29-29 25-16z" class="c" style="stroke:#fff;stroke-width:9;paint-order:stroke"/></svg><h3>Tráfego pago</h3><p>Criamos campanhas de anúncios online para alcançar o público certo, atrair potenciais clientes e aumentar suas vendas, com análise de dados e otimização constante.</p></article>
+<article><svg viewBox="0 0 200 200" aria-hidden="true" style="stroke-width:9"><path d="M122 32H26v142h142V84"/><g class="c"><rect x="8" y="14" width="36" height="36" rx="9"/><rect x="8" y="156" width="36" height="36" rx="9"/><rect x="150" y="156" width="36" height="36" rx="9"/><rect x="138" y="8" width="44" height="44" rx="8" transform="rotate(45 160 30)"/><path d="M116 50l34 34-12 42c-3 9-8 13-17 15l-66 15 15-66c2-9 6-14 15-17z"/></g><path d="M58 153l42-43" stroke="#fff" style="stroke:#fff;stroke-width:6"/><circle cx="104" cy="106" r="11" class="n"/></svg><h3>Design &amp; branding</h3><p>Desenvolvemos identidades visuais, logotipos, projetos de rebranding e materiais gráficos que traduzem a essência e o posicionamento da sua marca.</p></article>
+</div></div></section>
 
-        <!-- Menu mobile -->
-        <nav id="mobile-menu" aria-label="Navegação mobile" hidden class="md:hidden border-t border-dark-border bg-dark-bg/95 backdrop-blur-md">
-            <div class="px-4 py-3 flex flex-col text-base font-medium">
-                <a href="#portfolio" class="py-3 text-zinc-300 hover:text-white transition-colors">Portfólio</a>
-                <a href="#servicos" class="py-3 text-zinc-300 hover:text-white transition-colors">Serviços</a>
-                <a href="#contato" class="py-3 text-zinc-300 hover:text-white transition-colors">Contato</a>
-                <a href="#contato" class="mt-2 mb-1 inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-500 rounded-lg transition-colors">
-                    Iniciar Projeto <i aria-hidden="true" class="fa-solid fa-arrow-right ml-2 text-xs"></i>
-                </a>
-            </div>
-        </nav>
-    </header>
+<section class="contato" id="contato"><div class="in">
+<div class="tx"><h2>Fale comigo</h2>
+<p>Conte o que você faz e aonde quer chegar. A conversa começa por aí.</p>
+<div id="canais"></div></div>
+<form id="briefing">
+<label for="b-nome">Seu nome<input id="b-nome" autocomplete="name" required></label>
+<label for="b-marca">Sua marca<input id="b-marca" autocomplete="organization"></label>
+<label class="t" for="b-foco">O que você procura<select id="b-foco"><option>Gestão de redes sociais</option><option>Gestão de tráfego pago</option><option>Design e branding</option><option>Ainda não sei</option></select></label>
+<label class="t" for="b-msg">Conte um pouco mais<textarea id="b-msg"></textarea></label>
+<div class="t"><button class="bt" id="enviar" type="submit">Copiar mensagem</button><p id="aviso" role="status"></p></div>
+</form>
+</div></section>
+</main>
 
-    <!-- Page shell: fundo quadriculado + coluna central compartilhada por todas as seções -->
-    <div class="relative py-12 sm:py-20 lg:py-28 overflow-hidden bg-grid-pattern border-b border-dark-border">
-        <!-- Radial Blur Effects -->
-        <div aria-hidden="true" class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary-600/10 blur-[120px] rounded-full pointer-events-none"></div>
-        <div aria-hidden="true" class="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[200px] bg-secondary-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+<footer><div class="in">
+<a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg>Pires Media</a>
+<nav aria-label="Rodapé"><a href="#sobre">Sobre nós</a><a href="#processo">Processo</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
+</div></footer>
 
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+<script>
+{
+/* Contatos: preencha e a página passa a mostrar os canais e a enviar pelo WhatsApp */
+const CONTATO={
+  whatsapp:'',   // só números, com 55 e DDD
+  email:'',
+  instagram:''   // sem @
+};
 
-            <!-- Hero Section -->
-            <section id="inicio" aria-labelledby="hero-title">
-                <!-- Badge Status -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 text-zinc-200 text-xs font-medium mb-6 sm:mb-8 backdrop-blur-md">
-                    <span aria-hidden="true" class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
-                    Disponível para novos projetos e marcas
-                </div>
+const $=i=>document.getElementById(i);
+const canal=(h,t)=>{const a=document.createElement('a');a.href=h;a.className='email';a.textContent=t;$('canais').append(a)};
+if(CONTATO.whatsapp){canal('https://wa.me/'+CONTATO.whatsapp,'WhatsApp: +'+CONTATO.whatsapp);$('enviar').textContent='Enviar pelo WhatsApp'}
+if(CONTATO.email)canal('mailto:'+CONTATO.email,CONTATO.email);
+if(CONTATO.instagram)canal('https://instagram.com/'+CONTATO.instagram,'Instagram: @'+CONTATO.instagram);
 
-                <!-- Main Title -->
-                <h1 id="hero-title" class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
-                    Transformando Vídeos em <br class="hidden sm:inline">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-secondary-500">Retenção & Vendas</span>
-                </h1>
+$('briefing').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=i=>$(i).value.trim();
+  const m=[`Olá, Pires Media! Meu nome é ${v('b-nome')}.`,v('b-marca')&&`Minha marca: ${v('b-marca')}.`,`O que procuro: ${v('b-foco')}.`,v('b-msg')].filter(Boolean).join('\n');
+  if(CONTATO.whatsapp){
+    const a=document.createElement('a');a.href=`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(m)}`;a.target='_blank';a.rel='noopener';a.click();
+    $('aviso').textContent='Abrimos o WhatsApp com a sua mensagem. Falta só tocar em enviar.';return;
+  }
+  try{await navigator.clipboard.writeText(m);$('aviso').textContent='Mensagem copiada. Agora é só colar na conversa com a gente.'}
+  catch{$('aviso').textContent='Não foi possível copiar neste navegador.'}
+});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Animação 3D do processo: marca, conteúdo, anúncios, crescimento */
+{
+const secao=document.getElementById('processo'),tela=document.getElementById('cena'),botao=document.getElementById('pausa');
+const itens=[...document.querySelectorAll('#passos li')];
+let render;
+try{render=new THREE.WebGLRenderer({canvas:tela,antialias:true,alpha:true})}catch{secao.classList.add('sem3d')}
+if(render){
+const css=getComputedStyle(document.documentElement),cor=n=>css.getPropertyValue(n).trim();
+const AZUL=cor('--primaria'),AMARELO=cor('--secundaria');
+const mat=c=>new THREE.MeshLambertMaterial({color:c});
+const M={azul:mat(AZUL),amarelo:mat(AMARELO),branco:mat('#ffffff'),claro:mat('#dbe7fd'),medio:mat('#8fb0ee')};
+const cena=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,100),mundo=new THREE.Group();
+cena.add(mundo,new THREE.HemisphereLight('#ffffff','#dfe8fb',.78));
+const sol=new THREE.DirectionalLight('#ffffff',.42);sol.position.set(-5,11,8);sol.castShadow=true;
+sol.shadow.mapSize.set(2048,2048);sol.shadow.radius=5;sol.shadow.bias=-.0008;sol.shadow.normalBias=.03;
+Object.assign(sol.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});cena.add(sol);
+render.shadowMap.enabled=true;render.shadowMap.type=THREE.PCFSoftShadowMap;
 
-                <!-- Subtitle/Bio -->
-                <p class="text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-4 sm:mb-10 leading-relaxed">
-                    Editor de Vídeo & Estrategista de Social Media especialista em Reels, TikTok, YouTube Shorts e Anúncios de alta conversão. Foco total em hooks potentes, storytelling dinâmico e métricas reais.
-                </p>
-            </section>
+const peca=(g,m,x=0,y=0,z=0,pai)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;pai&&pai.add(o);return o};
+/* bloco com cantos arredondados, de frente para a câmera */
+function bloco(w,h,d,r){
+  const s=new THREE.Shape(),x=-w/2,y=-h/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);
+  s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:10});g.translate(0,0,-d/2);return g;
+}
+/* converte um desenho da logo em volume */
+function volume(d,prof,escala,cx,cy){
+  const partes=d.split(/(?=M)/).filter(p=>p.trim().length>9).map(p=>{
+    const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',p);
+    const L=e.getTotalLength(),n=Math.max(40,Math.round(L/6));
+    return [...Array(n)].map((_,i)=>{const q=e.getPointAtLength(L*i/n);return new THREE.Vector2((q.x-cx)*escala,(cy-q.y)*escala)});
+  });
+  const s=new THREE.Shape(partes[0]);partes.slice(1).forEach(p=>s.holes.push(new THREE.Path(p)));
+  const g=new THREE.ExtrudeGeometry(s,{depth:prof,bevelEnabled:false});g.translate(0,0,-prof/2);return g;
+}
+const bases=[],corpos=[];
+for(let i=0;i<4;i++){
+  const b=new THREE.Group(),c=new THREE.Group();
+  peca(new THREE.CylinderGeometry(1.12,1.12,.2,64),M.claro,0,.1,0,b);
+  peca(new THREE.CylinderGeometry(.98,.98,.06,64),M.branco,0,.23,0,b);
+  c.position.y=.26;b.add(c);mundo.add(b);bases.push(b);corpos.push(c);
+}
+/* 1. marca: a logo */
+{const p=[...document.querySelectorAll('#marca path')].map(e=>e.getAttribute('d')),k=1.62/530,g=new THREE.Group();
+ peca(volume(p[0],.34,k,538,538),M.azul,0,0,0,g);peca(volume(p[1],.36,k,538,538),M.branco,0,0,0,g);peca(volume(p[2],.12,k,538,538),M.amarelo,0,0,0,g);
+ g.position.y=.82;corpos[0].add(g)}
+/* 2. conteúdo: celular com publicação */
+const curtida=new THREE.Group();
+{const g=new THREE.Group();
+ peca(bloco(.98,1.76,.16,.16),M.azul,0,0,0,g);peca(bloco(.84,1.56,.02,.09),M.branco,0,0,.09,g);
+ peca(bloco(.68,.68,.03,.06),M.amarelo,0,.28,.11,g);peca(bloco(.68,.1,.03,.05),M.medio,0,-.24,.11,g);peca(bloco(.44,.1,.03,.05),M.medio,-.12,-.42,.11,g);
+ g.position.y=.9;corpos[1].add(g);
+ const h=new THREE.Shape();h.moveTo(0,-.17);h.bezierCurveTo(-.34,.06,-.17,.27,0,.1);h.bezierCurveTo(.17,.27,.34,.06,0,-.17);
+ peca(bloco(.56,.5,.12,.14),M.azul,0,0,0,curtida);
+ peca(new THREE.ExtrudeGeometry(h,{depth:.05,bevelEnabled:false}),M.branco,0,-.02,.06,curtida);
+ curtida.position.set(.56,1.5,.24);corpos[1].add(curtida)}
+/* 3. anúncios: alvo e cursor */
+const cursor=new THREE.Group();
+{const g=new THREE.Group();
+ [[.84,.16,M.azul],[.62,.2,M.branco],[.4,.24,M.azul],[.17,.28,M.branco]].forEach(([r,d,m])=>{const o=peca(new THREE.CylinderGeometry(r,r,d,56),m,0,0,0,g);o.rotation.x=Math.PI/2});
+ g.position.y=.84;corpos[2].add(g);
+ const s=new THREE.Shape([[0,0],[.13,-.66],[.29,-.45],[.5,-.68],[.65,-.53],[.44,-.31],[.64,-.16]].map(p=>new THREE.Vector2(...p)));
+ peca(new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:false}),M.amarelo,0,0,0,cursor);cursor.position.set(.02,.86,.24);corpos[2].add(cursor)}
+/* 4. crescimento: barras */
+const barras=[.5,.84,1.2,1.66].map((h,i)=>{const g=new THREE.BoxGeometry(.3,h,.42);g.translate(0,h/2,0);return peca(g,i<3?M.azul:M.amarelo,-.6+i*.4,0,0,corpos[3])});
 
-            <main id="conteudo">
-                <!-- Video Hub Section with Carousel -->
-                <section id="portfolio" aria-labelledby="portfolio-title" class="py-12 sm:py-20 max-w-6xl mx-auto sm:px-6 lg:px-8">
-                    <div class="text-center mb-10">
-                        <span class="text-xs font-bold text-secondary-400 uppercase tracking-widest">Showcase de Projetos</span>
-                        <h2 id="portfolio-title" class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1 mb-3">Galeria de Trabalhos Em Destaque</h2>
-                        <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
-                            Navegue pelo carrossel para conferir amostras das edições estratégicas focadas em reter a audiência.
-                        </p>
-                    </div>
+/* caminho e pessoas que passam de uma etapa para a outra */
+const trilhas=[0,1,2].map(()=>{const m=peca(new THREE.BoxGeometry(1,.05,.13),M.claro,0,.05,0,mundo);m.castShadow=false;return m});
+const gente=[...Array(4)].map(()=>peca(new THREE.SphereGeometry(.15,28,20),M.amarelo,0,0,0,mundo));
 
-                    <!-- Carousel Container -->
-                    <div class="relative group/carousel px-1" aria-roledescription="carrossel" aria-label="Vídeos do portfólio">
-                        <!-- Navigation Arrow Left -->
-                        <button id="prev-btn" type="button" aria-label="Vídeos anteriores" aria-controls="carousel-track" class="absolute -left-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-white hidden sm:flex items-center justify-center hover:bg-primary-600 hover:text-white hover:border-primary-500 hover:scale-110 backdrop-blur-md shadow-xl transition-all duration-300 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:bg-zinc-900">
-                            <i aria-hidden="true" class="fa-solid fa-chevron-left text-sm"></i>
-                        </button>
-
-                        <!-- Navigation Arrow Right -->
-                        <button id="next-btn" type="button" aria-label="Próximos vídeos" aria-controls="carousel-track" class="absolute -right-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-white hidden sm:flex items-center justify-center hover:bg-primary-600 hover:text-white hover:border-primary-500 hover:scale-110 backdrop-blur-md shadow-xl transition-all duration-300 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:bg-zinc-900">
-                            <i aria-hidden="true" class="fa-solid fa-chevron-right text-sm"></i>
-                        </button>
-
-                        <!-- Track Viewport -->
-                        <div class="overflow-hidden py-4 px-1" id="carousel-viewport">
-                            <!-- Track Strip: cards são criados pelo JS a partir do <template> abaixo -->
-                            <div class="flex transition-transform duration-500 ease-out gap-6" id="carousel-track" role="list"></div>
-                        </div>
-
-                        <!-- Dots Pagination -->
-                        <div class="flex items-center justify-center gap-2 mt-4 sm:mt-6" id="carousel-dots" aria-label="Posição do carrossel"></div>
-                    </div>
-                </section>
-
-                <!-- Services Section -->
-                <section id="servicos" aria-labelledby="servicos-title" class="py-12 sm:py-20 max-w-6xl mx-auto sm:px-6 lg:px-8">
-                    <div class="text-center mb-8 sm:mb-16">
-                        <span class="text-xs font-bold text-secondary-400 uppercase tracking-widest">Especialidades</span>
-                        <h2 id="servicos-title" class="text-3xl sm:text-4xl font-bold text-white mt-1">Como Posso Elevar seu Conteúdo</h2>
-                        <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base mt-3">
-                            Combinação estratégica de técnicas visuais modernas para manter a audiência presa até o último segundo.
-                        </p>
-                    </div>
-
-                    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 text-left">
-                        <li class="p-5 sm:p-8 flex gap-4 sm:block rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-secondary-500/50 transition-all duration-300 group">
-                            <div class="shrink-0 w-12 h-12 rounded-xl bg-secondary-500/10 border border-secondary-500/20 flex items-center justify-center text-secondary-400 sm:mb-6 group-hover:scale-110 transition-transform">
-                                <i aria-hidden="true" class="fa-solid fa-mobile-screen-button text-xl"></i>
-                            </div>
-                            <div>                            <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-3">Edição Vertical Dinâmica</h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Cortes precisos, sound design imersivo, legendas animadas estilo Hormozi/Vercel e efeito de zoom constante para Reels, TikTok e Shorts.
-                            </p>
-                            </div>
-                        </li>
-
-                        <li class="p-5 sm:p-8 flex gap-4 sm:block rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-secondary-500/50 transition-all duration-300 group">
-                            <div class="shrink-0 w-12 h-12 rounded-xl bg-secondary-500/10 border border-secondary-500/20 flex items-center justify-center text-secondary-400 sm:mb-6 group-hover:scale-110 transition-transform">
-                                <i aria-hidden="true" class="fa-solid fa-bullseye text-xl"></i>
-                            </div>
-                            <div>                            <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-3">Vídeos para Anúncios (UGC/Ads)</h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Montagem estratégica de ganchos visuais nos primeiros 3 segundos, focados em conversão e VSLs dinâmicas para tráfego pago.
-                            </p>
-                            </div>
-                        </li>
-
-                        <li class="p-5 sm:p-8 flex gap-4 sm:block rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-secondary-500/50 transition-all duration-300 group">
-                            <div class="shrink-0 w-12 h-12 rounded-xl bg-secondary-500/10 border border-secondary-500/20 flex items-center justify-center text-secondary-400 sm:mb-6 group-hover:scale-110 transition-transform">
-                                <i aria-hidden="true" class="fa-solid fa-wand-magic-sparkles text-xl"></i>
-                            </div>
-                            <div>                            <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-3">Motion Graphics Leve</h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Elementos em movimento, transições estilizadas, gráficos animados e efeitos visuais pontuais para agregar alto valor percebido.
-                            </p>
-                            </div>
-                        </li>
-
-                        <li class="p-5 sm:p-8 flex gap-4 sm:block rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-secondary-500/50 transition-all duration-300 group">
-                            <div class="shrink-0 w-12 h-12 rounded-xl bg-secondary-500/10 border border-secondary-500/20 flex items-center justify-center text-secondary-400 sm:mb-6 group-hover:scale-110 transition-transform">
-                                <i aria-hidden="true" class="fa-solid fa-lightbulb text-xl"></i>
-                            </div>
-                            <div>                            <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-3">Roteirização & Hooks</h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Auxílio na elaboração do conceito do vídeo, criação de ganchos verbais irresistíveis e adequação de linguagem para a rede social.
-                            </p>
-                            </div>
-                        </li>
-
-                        <li class="p-5 sm:p-8 flex gap-4 sm:block rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-secondary-500/50 transition-all duration-300 group">
-                            <div class="shrink-0 w-12 h-12 rounded-xl bg-secondary-500/10 border border-secondary-500/20 flex items-center justify-center text-secondary-400 sm:mb-6 group-hover:scale-110 transition-transform">
-                                <i aria-hidden="true" class="fa-solid fa-sliders text-xl"></i>
-                            </div>
-                            <div>                            <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-3">Tratamento de Áudio & Cor</h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Limpeza de ruídos no mic, equalização de voz, escolha estratégica da trilha sonora e aplicação de Color Grading vibrante.
-                            </p>
-                            </div>
-                        </li>
-
-                        <li class="p-5 sm:p-8 flex gap-4 sm:block rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-secondary-500/50 transition-all duration-300 group">
-                            <div class="shrink-0 w-12 h-12 rounded-xl bg-secondary-500/10 border border-secondary-500/20 flex items-center justify-center text-secondary-400 sm:mb-6 group-hover:scale-110 transition-transform">
-                                <i aria-hidden="true" class="fa-solid fa-calendar-check text-xl"></i>
-                            </div>
-                            <div>                            <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-3">Pacotes Mensais de Gestão</h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Parceria contínua para entrega de um volume fixo de vídeos semanais/mensais para manter o seu perfil sempre ativo.
-                            </p>
-                            </div>
-                        </li>
-                    </ul>
-                </section>
-            </main>
-
-            <!-- Contact / Footer Section -->
-            <footer id="contato" class="mt-auto border-t border-dark-border bg-zinc-950/80 py-12 sm:py-16 relative">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 sm:gap-12 items-center mb-10 sm:mb-16">
-                        <!-- Crachá — TODO: trocar nome/função e foto em public/perfil.jpeg -->
-                        <figure class="mx-auto w-48 sm:w-56 select-none">
-                            <!-- Cordão + presilha -->
-                            <div aria-hidden="true" class="mx-auto w-6 h-10 bg-[repeating-linear-gradient(90deg,#fafafa_0_3px,#09090b_3px_6px)]"></div>
-                            <div aria-hidden="true" class="relative z-10 mx-auto -mt-1 w-12 h-4 rounded-md bg-zinc-700 border border-zinc-600"></div>
-
-                            <div class="-mt-2 rounded-2xl bg-zinc-900 border border-zinc-800 p-5 pt-4 shadow-2xl shadow-black/60 -rotate-2 hover:rotate-0 transition-transform duration-300">
-                                <div aria-hidden="true" class="mx-auto mb-4 w-10 h-1.5 rounded-full bg-zinc-950 border border-zinc-800"></div>
-                                <div aria-hidden="true" class="mb-3 flex items-center justify-center gap-1.5 text-[10px] font-bold tracking-widest text-zinc-500"><img src="favicon.svg" alt="" width="16" height="16" class="w-4 h-4"> LUCAS MIRANDA</div>
-
-                                <!-- Foto (com ícone de reserva enquanto public/perfil.jpeg não existir) -->
-                                <div class="rounded-xl p-[2px] bg-gradient-to-tr from-white via-zinc-500 to-white">
-                                    <div class="relative aspect-[4/5] rounded-[10px] overflow-hidden bg-zinc-950 flex items-center justify-center">
-                                        <i aria-hidden="true" class="fa-solid fa-user text-5xl text-zinc-700"></i>
-                                        <img id="badge-photo" src="perfil.jpeg" alt="Foto de Lucas Miranda" width="400" height="500" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
-                                    </div>
-                                </div>
-
-                                <figcaption class="mt-4">
-                                    <div class="text-lg font-bold text-white leading-tight">Lucas Miranda</div>
-                                    <div class="text-xs font-medium text-zinc-400 mt-1">Editor de Vídeo & Social Media</div>
-                                    <div class="inline-flex items-center gap-1.5 mt-3 text-[11px] text-zinc-300">
-                                        <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse"></span>
-                                        Disponível para projetos
-                                    </div>
-                                </figcaption>
-
-                                <!-- "Código de barras" decorativo -->
-                                <div aria-hidden="true" class="mt-4 h-6 rounded-sm opacity-60 bg-[repeating-linear-gradient(90deg,#3f3f46_0_2px,transparent_2px_5px)]"></div>
-                            </div>
-                        </figure>
-
-                        <div class="flex flex-col gap-8">
-                        <div>
-                            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">Vamos criar conteúdo <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-secondary-500">viral para sua marca?</span></h2>
-                            <p class="text-zinc-400 text-sm leading-relaxed max-w-md mx-auto">
-                                Entre em contato diretamente pelas redes abaixo para orçamentos, parcerias ou análises rápidas do seu perfil.
-                            </p>
-                        </div>
-
-                        <!-- Fast Contact Buttons — TODO: trocar pelos dados reais -->
-                        <div class="flex flex-col gap-4 w-full max-w-md mx-auto">
-                            <a href="https://wa.me/5511944913235" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-secondary-500/50 transition-all flex items-center justify-between group">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 rounded-lg bg-secondary-500/10 text-secondary-400 flex items-center justify-center">
-                                        <i aria-hidden="true" class="fa-brands fa-whatsapp text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-xs text-zinc-400">Conversar via WhatsApp</div>
-                                        <div class="text-sm font-semibold text-white group-hover:text-secondary-400 transition-colors">(11) 94491-3235</div>
-                                    </div>
-                                </div>
-                                <i aria-hidden="true" class="fa-solid fa-chevron-right text-zinc-600 group-hover:text-secondary-400 group-hover:translate-x-1 transition-all"></i>
-                            </a>
-
-                            <a href="mailto:lucasmirandasilva06@gmail.com" class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-secondary-500/50 transition-all flex items-center justify-between group">
-                                <div class="flex items-center gap-4 min-w-0">
-                                    <div class="shrink-0 w-10 h-10 rounded-lg bg-secondary-500/10 text-secondary-400 flex items-center justify-center">
-                                        <i aria-hidden="true" class="fa-regular fa-envelope text-lg"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="text-xs text-zinc-400">Enviar E-mail Comercial</div>
-                                        <div class="text-sm font-semibold text-white group-hover:text-secondary-400 transition-colors truncate">lucasmirandasilva06@gmail.com</div>
-                                    </div>
-                                </div>
-                                <i aria-hidden="true" class="fa-solid fa-chevron-right text-zinc-600 group-hover:text-secondary-400 group-hover:translate-x-1 transition-all"></i>
-                            </a>
-                        </div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Bar -->
-                    <div class="pt-8 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-                        <div>
-                            © <span id="year">2026</span> Social Media Video Creator.
-                        </div>
-                        <!-- TODO: trocar pelos links dos perfis reais -->
-                        <nav aria-label="Redes sociais" class="flex items-center gap-2 sm:gap-6">
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 hover:text-white transition-colors"><i aria-hidden="true" class="fa-brands fa-instagram text-base"></i></a>
-                            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="p-2 hover:text-white transition-colors"><i aria-hidden="true" class="fa-brands fa-tiktok text-base"></i></a>
-                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="p-2 hover:text-white transition-colors"><i aria-hidden="true" class="fa-brands fa-youtube text-base"></i></a>
-                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 hover:text-white transition-colors"><i aria-hidden="true" class="fa-brands fa-linkedin text-base"></i></a>
-                        </nav>
-                    </div>
-                </div>
-            </footer>
-        </div>
-    </div>
-
-    <!-- Media Modal (vídeo ou galeria) -->
-    <div id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" inert class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="relative w-full max-w-4xl bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-950/60">
-                <div>
-                    <h3 id="modal-title" class="font-bold text-white text-base"></h3>
-                    <p id="modal-client" class="text-xs text-zinc-400"></p>
-                </div>
-                <button id="close-modal" type="button" aria-label="Fechar vídeo" class="shrink-0 w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center transition-colors">
-                    <i aria-hidden="true" class="fa-solid fa-xmark text-sm"></i>
-                </button>
-            </div>
-
-            <!-- Modal Media Content (vídeo ou galeria de fotos) -->
-            <div class="relative bg-black flex items-center justify-center min-h-[300px] max-h-[75vh]" id="modal-video-container"></div>
-
-            <!-- Modal Info Footer -->
-            <div class="p-4 border-t border-zinc-800 bg-zinc-950/40 flex flex-wrap items-center justify-between gap-4 text-xs">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 text-zinc-200 font-semibold border border-white/15">
-                    <i id="modal-metric-icon" aria-hidden="true" class="fa-solid fa-chart-line"></i> <span id="modal-metric"></span>
-                </div>
-                <p id="modal-desc" class="text-zinc-400 flex-1 px-2 line-clamp-2 sm:line-clamp-none"></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Template do card (vídeo ou coleção de fotos), clonado pelo js/main.js -->
-    <template id="video-card-template">
-        <article role="listitem" class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex-shrink-0 group relative bg-zinc-900 border border-zinc-800 hover:border-primary-500/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-lg cursor-pointer">
-            <!-- Thumbnail Wrapper (classe de proporção aplicada via JS) -->
-            <div data-thumb class="relative overflow-hidden bg-zinc-950">
-                <img data-img src="" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-
-                <!-- Play Button Overlay -->
-                <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="w-12 h-12 rounded-full bg-primary-600 text-white flex items-center justify-center shadow-lg shadow-primary-600/30 group-hover:scale-110 transition-transform duration-300">
-                        <i data-icon aria-hidden="true" class="fa-solid fa-play text-sm ml-0.5"></i>
-                    </div>
-                </div>
-
-                <!-- Top Metric Badge -->
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-white">
-                    <i aria-hidden="true" class="fa-solid fa-fire text-secondary-400 mr-1"></i> <span data-metric></span>
-                </div>
-            </div>
-
-            <!-- Card Information -->
-            <div class="p-5">
-                <span data-client class="text-[11px] font-semibold text-zinc-400 tracking-wide uppercase"></span>
-                <h3 data-title class="text-base font-bold text-white group-hover:text-primary-400 transition-colors mt-0.5 line-clamp-1"></h3>
-                <p data-desc class="text-xs text-zinc-400 mt-2 line-clamp-2"></p>
-            </div>
-
-            <!-- Botão invisível que cobre o card inteiro: clicável e acessível por teclado -->
-            <button data-play type="button" class="absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"></button>
-        </article>
-    </template>
+let estreito,larg=0,alt=0;
+function medir(){
+  larg=tela.clientWidth;alt=tela.clientHeight;if(!larg||!alt)return;
+  render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.setSize(larg,alt,false);
+  estreito=matchMedia('(max-width:640px)').matches;
+  const pos=estreito?[[-1.6,-1.9],[1.6,-1.9],[-1.6,1.9],[1.6,1.9]]:[[-4.65,0],[-1.55,0],[1.55,0],[4.65,0]];
+  pos.forEach(([x,z],i)=>bases[i].position.set(x,0,z));
+  trilhas.forEach((m,i)=>{const a=bases[i].position,b=bases[i+1].position;m.position.set((a.x+b.x)/2,.05,(a.z+b.z)/2);m.scale.x=a.distanceTo(b);m.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x)});
+  const w=estreito?6:12.4,h=Math.max(w*alt/larg,estreito?6:3.2),W=h*larg/alt;
+  Object.assign(cam,{left:-W/2,right:W/2,top:h/2,bottom:-h/2});cam.updateProjectionMatrix();
+  cam.position.set(0,estreito?13:8,14);cam.lookAt(0,estreito?.75:.85,0);
+}
+const lim=x=>Math.min(1,Math.max(0,x)),suave=x=>(x=lim(x),x*x*(3-2*x)),salto=x=>x<=0||x>=1?0:Math.sin(x*Math.PI)*(1-x);
+const PASSO=2.4,CICLO=12.4,QTD=[1,2,4];
+let ativa=-1;
+function quadro(t){
+  const c=t%CICLO,e=Math.min(3,Math.floor(c/PASSO));
+  if(e!==ativa){ativa=e;itens.forEach((li,i)=>li.classList.toggle('on',i===e))}
+  const fim=suave((CICLO-c)/.9);
+  corpos.forEach((g,i)=>{
+    const d=c-i*PASSO;
+    g.position.y=.26+.24*salto(d/.9);
+    g.rotation.y=-.42+.16*Math.sin(t*.7+i*1.3)+(d>0?.5*salto(d/1.6):0);
+  });
+  curtida.scale.setScalar(.72+.28*suave((c-PASSO)/.5)*fim+.2*salto((c-PASSO)/.8));
+  const clique=salto((c-2*PASSO-.1)/.8);cursor.position.set(.02+.3*clique,.86-.3*clique,.24+.3*clique);
+  barras.forEach((b,i)=>b.scale.y=.14+.86*suave((c-3*PASSO-i*.22)/.8)*fim);
+  const s=c<PASSO*3?e:-1,k=(c%PASSO-.9)/1.5;
+  gente.forEach((o,i)=>{
+    const q=s<0?0:QTD[s];o.visible=i<q&&k>0;if(!o.visible)return;
+    const x=lim((k-i*.09)/.73),a=bases[s].position,b=bases[s+1].position,u=suave(x);
+    const lado=(i-(q-1)/2)*.32;
+    o.position.set(a.x+(b.x-a.x)*u+(estreito?lado*.6:0),.42+Math.sin(u*Math.PI)*.95,a.z+(b.z-a.z)*u+lado+.5*Math.sin(u*Math.PI));
+    o.scale.setScalar(Math.max(.001,Math.min(1,x*7,(1-x)*7)));
+  });
+  mundo.rotation.y+=((alvo*.12)-mundo.rotation.y)*.06;
+  render.render(cena,cam);
+}
+let alvo=0,tempo=0,antes=0,visivel=false,parada=matchMedia('(prefers-reduced-motion:reduce)').matches,id=0;
+if(parada)tempo=PASSO*3+2.6;
+const rotulo=()=>botao.textContent=parada?'Ver animação':'Pausar animação';
+function laco(agora){id=0;if(antes)tempo+=Math.min(.05,(agora-antes)/1000);antes=agora;quadro(tempo);if(visivel&&!parada)id=requestAnimationFrame(laco)}
+const tocar=()=>{if(!id&&visivel&&!parada){antes=0;id=requestAnimationFrame(laco)}};
+const olhoTamanho=new ResizeObserver(()=>{medir();if(larg&&alt)quadro(tempo)});olhoTamanho.observe(tela);
+const olhoTela=new IntersectionObserver(l=>{visivel=l[l.length-1].isIntersecting;tocar()});olhoTela.observe(tela);
+botao.addEventListener('click',()=>{parada=!parada;rotulo();tocar()});
+tela.addEventListener('pointermove',e=>{alvo=(e.offsetX/larg-.5)*2});
+tela.addEventListener('pointerleave',()=>alvo=0);
+rotulo();
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
