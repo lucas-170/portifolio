@@ -71,9 +71,7 @@ header .bt{min-height:44px;padding:8px 20px}
 .passos h3{padding:.1em .5em;border-radius:.3em;transition:background .4s}
 .passos .on h3{background:var(--secundaria)}
 .passos p{font-size:16px;line-height:1.55;max-width:24ch;text-wrap:balance}
-#pausa{display:flex;align-items:center;margin:32px auto 0;min-height:44px;padding:8px 20px;border:1px solid #9db4e0;border-radius:10px;background:none;color:var(--primaria);font:400 15px/1.2 Poppins,sans-serif;cursor:pointer}
-#pausa:hover{background:var(--azul-claro)}
-.sem3d .cena,.sem3d #pausa{display:none}
+.sem3d .cena{display:none}
 
 .serv{background:var(--azul-claro)}
 .serv h2{max-width:20ch}
@@ -104,6 +102,14 @@ footer nav{flex-wrap:wrap;gap:4px 28px}
 footer nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
 footer :focus-visible{outline-color:#fff}
 
+/* movimento com a rolagem: --p vai de 0 a 1 enquanto o bloco entra na tela */
+[data-rola]>*{translate:0 calc((1 - var(--p,1))*var(--d,44px))}
+.tres>:nth-child(2){--d:80px}.tres>:nth-child(3){--d:116px}
+.sobre .in>:nth-child(2),.contato .in>:nth-child(2){--d:84px}
+.passos>:nth-child(even){--d:64px}
+.quadro svg{translate:0 calc(var(--h,0)*-44px);rotate:calc(var(--h,0)*-7deg)}
+.hero .tag{rotate:calc(-5deg + var(--h,0)*8deg)}
+.sobre mark{background-repeat:no-repeat;background-size:calc(clamp(0,(var(--p,1) - .55)*2.3,1)*100%) 100%}
 @media(max-width:860px){
   .tres{grid-template-columns:minmax(0,1fr)}
   .sobre .in,.contato .in{grid-template-columns:minmax(0,1fr)}
@@ -141,28 +147,27 @@ footer :focus-visible{outline-color:#fff}
 <div class="quadro"><svg role="img" aria-label="Logo da Pires Media"><use href="#marca"/></svg></div>
 </div></section>
 
-<section class="sobre" id="sobre"><div class="in">
+<section class="sobre" id="sobre"><div class="in" data-rola>
 <h2>Sobre nós</h2>
 <div><p>A Pires Media é uma agência de marketing digital que une estratégia, criatividade e inovação para transformar a presença digital de marcas e negócios.</p>
 <p>Desenvolvemos soluções personalizadas, com foco em <mark>posicionamento, crescimento e resultados</mark>.</p></div>
 </div></section>
 
 <section class="proc" id="processo"><div class="in">
-<div class="topo"><h2>Como sua marca cresce no digital</h2>
+<div class="topo" data-rola><h2>Como sua marca cresce no digital</h2>
 <p>Cada etapa prepara a próxima, da identidade até o público certo.</p></div>
 <div class="cena"><canvas id="cena" role="img" aria-label="Animação 3D: a marca vira conteúdo, o conteúdo vira campanha e a campanha traz crescimento"></canvas></div>
-<ol class="passos" id="passos">
+<ol class="passos" id="passos" data-rola>
 <li><h3>Marca</h3><p>Identidade e posicionamento definidos.</p></li>
 <li><h3>Conteúdo</h3><p>Publicações relevantes nas redes sociais.</p></li>
 <li><h3>Anúncios</h3><p>Campanhas que alcançam o público certo.</p></li>
 <li><h3>Crescimento</h3><p>Dados analisados para melhorar sempre.</p></li>
 </ol>
-<button id="pausa" type="button">Pausar animação</button>
 </div></section>
 
 <section class="serv" id="servicos"><div class="in">
 <h2>Mais do que publicar, conectamos sua marca ao público certo</h2>
-<div class="tres">
+<div class="tres" data-rola>
 <article><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="52" y="26" width="98" height="164" rx="18" class="w"/><path d="M90 42h22"/><rect x="68" y="66" width="66" height="60" rx="6"/><path d="M69 116l18-22 14 15 11-11 21 22"/><circle cx="116" cy="83" r="5" class="c"/><path d="M70 146h52M70 162h34"/>
 <path class="w" d="M136 6h42a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-22l-14 14v-14h-6a14 14 0 0 1-14-14V20a14 14 0 0 1 14-14z"/><path class="c" d="M157 49c-22-14-19-30-9-30 5 0 8 3 9 7 1-4 4-7 9-7 10 0 13 16-9 30z"/>
 <path class="w" d="M18 80h40a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-6v13l-14-13H18a12 12 0 0 1-12-12V92a12 12 0 0 1 12-12z"/><g class="c"><circle cx="24" cy="101" r="4.5"/><circle cx="38" cy="101" r="4.5"/><circle cx="52" cy="101" r="4.5"/></g>
@@ -171,7 +176,7 @@ footer :focus-visible{outline-color:#fff}
 <article><svg viewBox="0 0 200 200" aria-hidden="true" style="stroke-width:9"><path d="M122 32H26v142h142V84"/><g class="c"><rect x="8" y="14" width="36" height="36" rx="9"/><rect x="8" y="156" width="36" height="36" rx="9"/><rect x="150" y="156" width="36" height="36" rx="9"/><rect x="138" y="8" width="44" height="44" rx="8" transform="rotate(45 160 30)"/><path d="M116 50l34 34-12 42c-3 9-8 13-17 15l-66 15 15-66c2-9 6-14 15-17z"/></g><path d="M58 153l42-43" stroke="#fff" style="stroke:#fff;stroke-width:6"/><circle cx="104" cy="106" r="11" class="n"/></svg><h3>Design &amp; branding</h3><p>Desenvolvemos identidades visuais, logotipos, projetos de rebranding e materiais gráficos que traduzem a essência e o posicionamento da sua marca.</p></article>
 </div></div></section>
 
-<section class="contato" id="contato"><div class="in">
+<section class="contato" id="contato"><div class="in" data-rola>
 <div class="tx"><h2>Fale comigo</h2>
 <p>Conte o que você faz e aonde quer chegar. A conversa começa por aí.</p>
 <div id="canais"></div></div>
@@ -218,11 +223,35 @@ $('briefing').addEventListener('submit',async e=>{
 });
 }
 </script>
+<script>
+/* Movimento sutil com a rolagem */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const lim=x=>Math.min(1,Math.max(0,x)),raiz=document.documentElement;
+  const abre=document.getElementById('inicio'),proc=document.getElementById('processo');
+  const entra=e=>{const v=innerHeight,p=lim((v*.98-e.getBoundingClientRect().top)/(v*.6)),resta=raiz.scrollHeight-v-scrollY;return Math.max(1-(1-p)**2,lim(1-resta/160))};
+  const itens=[...document.querySelectorAll('[data-rola]')].map(e=>({e,nome:'--p',calc:()=>entra(e)}));
+  itens.push({e:abre,nome:'--h',calc:()=>lim(scrollY/abre.offsetHeight)});
+  itens.push({e:proc,nome:'--giro',calc:()=>{const b=proc.getBoundingClientRect();return Math.max(-1,Math.min(1,(b.top+b.height/2-innerHeight/2)/innerHeight))}});
+  let id=0;
+  const passo=()=>{
+    id=0;let mexe=false;
+    const alvos=itens.map(i=>i.calc());
+    itens.forEach((i,n)=>{
+      const falta=alvos[n]-(i.v??alvos[n]);
+      if(i.v===undefined||Math.abs(falta)<.001)i.v=alvos[n];else{i.v+=falta*.14;mexe=true}
+      i.e.style.setProperty(i.nome,i.v.toFixed(4));
+    });
+    if(mexe)id=requestAnimationFrame(passo);
+  };
+  const pede=()=>{if(!id)id=requestAnimationFrame(passo)};
+  addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);pede();
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* Animação 3D do processo: marca, conteúdo, anúncios, crescimento */
 {
-const secao=document.getElementById('processo'),tela=document.getElementById('cena'),botao=document.getElementById('pausa');
+const secao=document.getElementById('processo'),tela=document.getElementById('cena');
 const itens=[...document.querySelectorAll('#passos li')];
 let render;
 try{render=new THREE.WebGLRenderer({canvas:tela,antialias:true,alpha:true})}catch{secao.classList.add('sem3d')}
@@ -326,20 +355,19 @@ function quadro(t){
     o.position.set(a.x+(b.x-a.x)*u+(estreito?lado*.6:0),.42+Math.sin(u*Math.PI)*.95,a.z+(b.z-a.z)*u+lado+.5*Math.sin(u*Math.PI));
     o.scale.setScalar(Math.max(.001,Math.min(1,x*7,(1-x)*7)));
   });
-  mundo.rotation.y+=((alvo*.12)-mundo.rotation.y)*.06;
+  const giro=parseFloat(secao.style.getPropertyValue('--giro'))||0;
+  mundo.rotation.y+=(alvo*.1+giro*.2-mundo.rotation.y)*.08;
   render.render(cena,cam);
 }
-let alvo=0,tempo=0,antes=0,visivel=false,parada=matchMedia('(prefers-reduced-motion:reduce)').matches,id=0;
+/* roda sem parar; fica imóvel só para quem pede menos movimento no sistema */
+let alvo=0,tempo=0,antes=0,visivel=false,id=0;const parada=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(parada)tempo=PASSO*3+2.6;
-const rotulo=()=>botao.textContent=parada?'Ver animação':'Pausar animação';
 function laco(agora){id=0;if(antes)tempo+=Math.min(.05,(agora-antes)/1000);antes=agora;quadro(tempo);if(visivel&&!parada)id=requestAnimationFrame(laco)}
 const tocar=()=>{if(!id&&visivel&&!parada){antes=0;id=requestAnimationFrame(laco)}};
 const olhoTamanho=new ResizeObserver(()=>{medir();if(larg&&alt)quadro(tempo)});olhoTamanho.observe(tela);
 const olhoTela=new IntersectionObserver(l=>{visivel=l[l.length-1].isIntersecting;tocar()});olhoTela.observe(tela);
-botao.addEventListener('click',()=>{parada=!parada;rotulo();tocar()});
 tela.addEventListener('pointermove',e=>{alvo=(e.offsetX/larg-.5)*2});
 tela.addEventListener('pointerleave',()=>alvo=0);
-rotulo();
 }
 }
 </script>
