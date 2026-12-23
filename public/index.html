@@ -64,6 +64,10 @@ nav a:hover{color:var(--primaria)}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;border-radius:10px;background:var(--primaria);color:#fff;font:400 16px/1.2 Poppins,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
 .bt:hover{background:#00379e}
 header .bt{min-height:44px;padding:8px 20px}
+.cliente{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid #9db4e0;border-radius:10px;color:var(--primaria);font-weight:400;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.cliente:hover{background:var(--azul-claro)}
+.cliente svg{width:20px;height:20px}
+.cliente+.bt{margin-left:-18px;white-space:nowrap}
 
 .hero{padding-top:clamp(40px,5vw,72px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
@@ -162,7 +166,7 @@ footer :focus-visible{outline-color:#fff}
   .hero .in{grid-template-columns:minmax(0,1fr)}
   .quadro{aspect-ratio:5/4}.quadro svg{width:38%}
 }
-@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}header .in{gap:12px}.marca{font-size:20px}header .bt{padding:8px 16px}}
+@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}header .in{gap:12px}.marca{font-size:20px}header .bt{padding:8px 16px}.cliente{width:44px;padding:0}.cliente span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cliente+.bt{margin-left:-4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -175,6 +179,7 @@ footer :focus-visible{outline-color:#fff}
 <header><div class="in">
 <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg>Pires Media</a>
 <nav aria-label="Principal"><a href="#sobre">Sobre nós</a><a href="#processo">Processo</a><a href="#servicos">Serviços</a><a href="#trabalhos" hidden>Trabalhos</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="cliente" data-acesso href="entrar.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg><span>Já sou cliente</span></a>
 <a class="bt" href="#contato">Fale comigo</a>
 </div></header>
 
@@ -254,7 +259,7 @@ footer :focus-visible{outline-color:#fff}
 
 <footer><div class="in">
 <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg>Pires Media</a>
-<nav aria-label="Rodapé"><a href="#sobre">Sobre nós</a><a href="#processo">Processo</a><a href="#servicos">Serviços</a><a href="#trabalhos" hidden>Trabalhos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<nav aria-label="Rodapé"><a href="#sobre">Sobre nós</a><a href="#processo">Processo</a><a href="#servicos">Serviços</a><a href="#trabalhos" hidden>Trabalhos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a data-acesso href="entrar.html">Já sou cliente</a></nav>
 </div></footer>
 
 <script>
@@ -265,6 +270,10 @@ const CONTATO={
   email:'geral.rafaelpires@gmail.com',
   instagram:'piresmedia'   // sem @
 };
+
+/* Endereço do web app dos clientes. Vazio, "Já sou cliente" abre a página provisória entrar.html */
+const ACESSO='';
+if(ACESSO)document.querySelectorAll('[data-acesso]').forEach(a=>a.href=ACESSO);
 
 /* Trabalhos: cole aqui os links dos posts ou reels (perfil público). A seção aparece sozinha. */
 const TRABALHOS=[
